@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Text.Json.Serialization;
 
 namespace ProgressiveBotSystem.Models;
@@ -576,6 +576,8 @@ public class MapRangeWeights
     {
         get
         {
+            if (string.IsNullOrEmpty(key)) return Bigmap;
+
             return key switch
             {
                 "bigmap" => Bigmap,
@@ -591,7 +593,7 @@ public class MapRangeWeights
                 "Lighthouse" => Lighthouse,
                 "TarkovStreets" => TarkovStreets,
                 "Labyrinth" => Labyrinth,
-                _ => throw new KeyNotFoundException($"Map '{key}' not found.")
+                _ => Bigmap
             };
         }
     }

@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using ProgressiveBotSystem.Helpers;
 using ProgressiveBotSystem.Models;
 using ProgressiveBotSystem.Models.Enums;
@@ -106,7 +106,7 @@ public class ModConfig : IOnLoad
         OriginalBlacklist = DeepClone(Blacklist);
 
     #if DEBUG
-        Config.EnableDebugLog = true;
+        Config.Debug.EnableDebugLog = true;
     #endif
         _apbsLogger.Debug("ModConfig.OnLoad()");
     }
